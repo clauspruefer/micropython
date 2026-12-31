@@ -23,7 +23,11 @@ file(GLOB_RECURSE SRC
     "${EMBED_DIR}/*/*/*.c"
 )
 
-add_library(${STATICLIB} STATIC ${SRC})
+add_library(
+    ${STATICLIB} STATIC
+    ${SRC}
+    "${CMAKE_CURRENT_LIST_DIR}/mpy_port_stubs.c"
+)
 
 set_target_properties(${STATICLIB} PROPERTIES OUTPUT_NAME "micropython")
 
