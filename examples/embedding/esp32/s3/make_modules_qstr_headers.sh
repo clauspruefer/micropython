@@ -8,7 +8,7 @@ python3 ../../../../py/makemoduledefs.py micropython_embed/genhdr/qstr.i.last > 
 python3 -c '
 import re
 data = open("micropython_embed/genhdr/qstr.i.last", errors="ignore").read()
-qstrs = sorted(set(re.findall(r"MP_QSTR\*([A-Za-z0-9_]+)", data)))
+qstrs = sorted(set(re.findall(r"\bMP_QSTR([A-Za-z0-9_]+)\b", data)))
 open("micropython_embed/genhdr/qstrdefs.collected.h", "w").write("\n".join(f"Q({q})" for q in qstrs) + "\n")
 print(f"Collected {len(qstrs)} QSTRs")
 '
