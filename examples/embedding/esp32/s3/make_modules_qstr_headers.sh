@@ -12,3 +12,6 @@ qstrs = sorted(set(re.findall(r"\bMP_QSTR([A-Za-z0-9_]+)\b", data)))
 open("micropython_embed/genhdr/qstrdefs.collected.h", "w").write("\n".join(f"Q({q})" for q in qstrs) + "\n")
 print(f"Collected {len(qstrs)} QSTRs")
 '
+
+# 4. Generate qstrdefs.generated.h
+python3 ../../../../py/makeqstrdata.py micropython_embed/py/qstrdefs.h micropython_embed/genhdr/qstrdefs.collected.h > micropython_embed/genhdr/qstrdefs.generated.h
