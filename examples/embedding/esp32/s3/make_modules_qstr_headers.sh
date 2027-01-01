@@ -13,5 +13,8 @@ open("micropython_embed/genhdr/qstrdefs.collected.h", "w").write("\n".join(f"Q({
 print(f"Collected {len(qstrs)} QSTRs")
 '
 
-# 4. Generate qstrdefs.generated.h
-python3 ../../../../py/makeqstrdata.py micropython_embed/py/qstrdefs.h micropython_embed/genhdr/qstrdefs.collected.h > micropython_embed/genhdr/qstrdefs.generated.h
+# 4. Preprocess py/qstrdefs.h with your mpconfigport.h flags
+gcc -E -DNO_QSTR -I. -Imicropython_embed -Imicropython_embed/port micropython_embed/py/qstrdefs.h > micropython_embed/genhdr/qstrdefs.preprocessed.h
+
+# 5. Generate the final qstrdefs.generated.h from both preprocessed files
+python3 ../../../../py/makeqstrdata.py micropython_embed/genhdr/qstrdefs.preprocessed.h micropython_embed/genhdr/qstrdefs.collected.h > micropython_embed/genhdr/qstrdefs.generated.h
